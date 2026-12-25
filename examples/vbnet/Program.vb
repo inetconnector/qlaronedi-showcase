@@ -1,10 +1,10 @@
 Imports System
-Imports RenderLabels.CleanEdi
+Imports RenderLabels.VrelonEdi
 
 Module Program
     Function Main() As Integer
         Dim ev As Integer = 0
-        Using edi As New CleanEdiSession()
+        Using edi As New VrelonEdiSession()
             AddHandler edi.SegmentAdding, Sub(s, e)
                                               ev += 1
                                               If e.Segment.StartsWith("BAD") Then e.Cancel = True
@@ -14,7 +14,7 @@ Module Program
             If edi.AddSegment("BAD+X") >= 0 Then Return 1
             Dim msg = edi.ToEdifact()
             If Not msg.Contains("VB_SENDER") OrElse ev < 2 Then Return 2
-            Console.WriteLine($"VB.NET CleanEDI OO SDK PASS (events={ev}, len={msg.Length}B)")
+            Console.WriteLine($"VB.NET VrelonEDI OO SDK PASS (events={ev}, len={msg.Length}B)")
         End Using
         Return 0
     End Function

@@ -1,12 +1,12 @@
 using System;
-using RenderLabels.CleanEdi;
+using RenderLabels.VrelonEdi;
 
 class Program
 {
     static int Main()
     {
         int events = 0;
-        using var edi = new CleanEdiSession();
+        using var edi = new VrelonEdiSession();
         edi.SegmentAdding += (_, e) => { events++; if (e.Segment.StartsWith("BAD")) e.Cancel = true; };
         edi.SegmentAdded += (_, _) => events++;
 
@@ -18,7 +18,7 @@ class Program
 
         string msg = edi.ToEdifact();
         if (!msg.Contains("DE123456") || !msg.Contains("BGM+380") || events < 5) return 2;
-        Console.WriteLine($"C# CleanEDI OO SDK PASS (version={CleanEdiSession.EngineVersion}, events={events}, len={msg.Length}B)");
+        Console.WriteLine($"C# VrelonEDI OO SDK PASS (version={VrelonEdiSession.EngineVersion}, events={events}, len={msg.Length}B)");
         return 0;
     }
 }

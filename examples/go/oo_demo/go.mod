@@ -1,3 +1,3 @@
-module renderlabels/cleanedi_oo
+module renderlabels/vrelonedi_oo
 
 go 1.21

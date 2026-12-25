@@ -26,14 +26,14 @@ func readCstr(p uintptr) string {
 func main() {
 	dllPath := os.Args[1]
 	dll := syscall.NewLazyDLL(dllPath)
-	verPtr, _, _ := dll.NewProc("cleanedi_version").Call()
-	h, _, _ := dll.NewProc("cleanedi_session_new").Call()
+	verPtr, _, _ := dll.NewProc("vrelonedi_version").Call()
+	h, _, _ := dll.NewProc("vrelonedi_session_new").Call()
 	events := 0
 	cb := syscall.NewCallback(func(h, ev, payload, ud uintptr) uintptr { events++; return 0 })
-	dll.NewProc("cleanedi_session_set_event_callback").Call(h, cb, 0)
-	dll.NewProc("cleanedi_session_set_property").Call(h, cstr("sender_id"), cstr("SENDER01"))
-	dll.NewProc("cleanedi_session_add_segment").Call(h, cstr("BGM+380+INV-2026+9"))
-	dll.NewProc("cleanedi_session_close").Call(h)
+	dll.NewProc("vrelonedi_session_set_event_callback").Call(h, cb, 0)
+	dll.NewProc("vrelonedi_session_set_property").Call(h, cstr("sender_id"), cstr("SENDER01"))
+	dll.NewProc("vrelonedi_session_add_segment").Call(h, cstr("BGM+380+INV-2026+9"))
+	dll.NewProc("vrelonedi_session_close").Call(h)
 	if events < 1 { panic("expected >= 1 native event") }
-	fmt.Printf("CleanEdi Go OO FFI PASS (version=%s, events=%d)\n", readCstr(verPtr), events)
+	fmt.Printf("VrelonEdi Go OO FFI PASS (version=%s, events=%d)\n", readCstr(verPtr), events)
 }
